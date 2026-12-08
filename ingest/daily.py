@@ -31,6 +31,7 @@ from . import nory as nory_mod
 from . import bookings as bookings_mod
 from . import christmas as christmas_mod
 from . import peazi as peazi_mod
+from . import eotw_snapshot as eotw_snapshot_mod
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -53,6 +54,8 @@ STEPS = [
     # December forward-pull + daily snapshot for the Christmas bookings message.
     ("christmas", lambda: christmas_mod.main([])),
     ("cashoff",   lambda: cashoff_mod.main([])),
+    # Employee of the Week snapshot (view is too slow for Metabase to call live).
+    ("eotw",      lambda: eotw_snapshot_mod.main([])),
     # Manager's Daily Report (single Google Form sheet, all sites). Latest
     # submission per (site, night) wins on upsert. Skips cleanly if the Google
     # key isn't set, same as cash-off.
